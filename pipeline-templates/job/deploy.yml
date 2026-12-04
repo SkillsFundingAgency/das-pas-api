@@ -13,6 +13,12 @@ jobs:
     runOnce:
       deploy:
         steps:
+        - template: azure-pipelines-templates/deploy/step/wait-azure-devops-deployment.yml@das-platform-building-blocks
+          parameters:
+            ServiceConnection: ${{ parameters.ServiceConnection }}
+            EnvironmentId: $(Environment.Id)
+            PipelineName: $(Build.DefinitionName)
+            RunId: $(Build.BuildId)
         - template: azure-pipelines-templates/deploy/step/set-backendaccessrestrictions-variable.yml@das-platform-building-blocks
           parameters:
             ServiceConnection: ${{ parameters.ServiceConnection }}
@@ -42,17 +48,10 @@ jobs:
             SourcePath: $(Pipeline.Workspace)/das-employer-config/Configuration/das-providerapprenticeshipservice
             StorageAccountName: $(ConfigurationStorageAccountName)
             StorageAccountResourceGroup: $(SharedEnvResourceGroup)
-            TargetFileName: 'SFA.DAS.PasAccountApi.schema.json'
+            TargetFileName: '*.schema.json'
             TableName: Configuration
             ConfigurationSecrets:
-              ProviderRegistrationsApiClientSecret: $(ProviderRegistrationsApiClientSecret)
-              AADClientSecret: $(AADClientSecret)
-              AADAppKey: $(AADAppKey)
-              SharedNotificationsApiClientToken: $(SharedNotificationsApiClientToken)
-              CommitmentNotificationToken: $(CommitmentNotificationToken)
-              DefaultSessionRedisConnectionString: $(DefaultSessionRedisConnectionString)
               NServiceBusLicense: $(NServiceBusLicense)
-              ServiceBusConnectionString: $(ServiceBusConnectionString)
         - template: azure-pipelines-templates/deploy/step/sql-dacpac-deploy.yml@das-platform-building-blocks
           parameters:
             AzureSubscription: ${{ parameters.ServiceConnection }}
