@@ -124,9 +124,7 @@
                     }
                 }
             },
-            "dependsOn": [
-                "[variables('resourceGroupName')]"
-            ]
+            "dependsOn": []
         },
         {
             "condition": "[parameters('deployPrivateLinkedScopedResource')]",
@@ -257,9 +255,7 @@
                     }
                 }
             },
-            "dependsOn": [
-                "[variables('resourceGroupName')]"
-            ]
+            "dependsOn": []
         },
         {
             "apiVersion": "2021-04-01",
