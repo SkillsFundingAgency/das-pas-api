@@ -29,9 +29,11 @@ string? connectionString = _configuration["DatabaseConnectionString"];
 if (string.IsNullOrEmpty(connectionString)) throw new InvalidOperationException("DatabaseConnectionString is not configured.");
 
 string? applicationInsightsConnectionString = _configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
-if (string.IsNullOrEmpty(applicationInsightsConnectionString)) throw new InvalidOperationException("APPLICATIONINSIGHTS_CONNECTION_STRING is not configured.");
+if (!_isLocal && string.IsNullOrEmpty(applicationInsightsConnectionString)) throw new InvalidOperationException("APPLICATIONINSIGHTS_CONNECTION_STRING is not configured.");
 
 // Add services to the container.
+
+if (!_isLocal) builder.Services.AddProblemDetails();
 
 builder.Services
     .AddAuthentication(_configuration, _isLocal)
@@ -90,7 +92,11 @@ WebApplication app = builder.Build();
 // Configure the HTTP request pipeline.
 
 app.UseMiddleware<SecurityHeadersMiddleware>();
-if (!_isLocal)
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
 {
     app.UseHsts();
 }

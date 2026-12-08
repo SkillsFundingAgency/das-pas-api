@@ -1,14 +1,15 @@
 
 # Get all users for an account
-GET {{baseUrl}}/api/account/10000001/users
+GET {{baseUrl}}/api/account/{{ukprn}}/users
 Accept: application/json
+#Authorization:  Bearer {{token}}
 
 ### Get user settings
-GET {{baseUrl}}/api/user/isp-dastest1d
-Authorization: {{token}}
+GET {{baseUrl}}/api/user/{{userRef}}
+#Authorization:  Bearer {{token}}
 
 ### Send email to all provider users who have notifications turned on
-POST {{baseUrl}}/api/email/10000001/send
+POST {{baseUrl}}/api/email/{{ukprn}}/send
 Content-Type: application/json
 
 {
@@ -19,7 +20,7 @@ Content-Type: application/json
 
 ###
 ## additionally send to explicit email addresses 
-POST {{baseUrl}}/api/email/10000001/send
+POST {{baseUrl}}/api/email/{{ukprn}}/send
 Content-Type: application/json
 
 {
