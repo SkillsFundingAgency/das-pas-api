@@ -4,7 +4,8 @@ GET {{baseUrl}}/api/account/10000001/users
 Accept: application/json
 
 ### Get user settings
-GET {{baseUrl}}/api/user/USR-0001
+GET {{baseUrl}}/api/user/isp-dastest1d
+Authorization: {{token}}
 
 ### Send email to all provider users who have notifications turned on
 POST {{baseUrl}}/api/email/10000001/send
