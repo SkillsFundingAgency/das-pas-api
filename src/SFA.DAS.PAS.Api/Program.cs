@@ -93,7 +93,6 @@ app.UseMiddleware<SecurityHeadersMiddleware>();
 if (!_isLocal)
 {
     app.UseHsts();
-    app.UseExceptionHandler();
 }
 
 app.MapOpenApi("/swagger/{documentName}/swagger.json");
