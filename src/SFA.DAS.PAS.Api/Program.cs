@@ -8,11 +8,13 @@ using SFA.DAS.PAS.Api.AppStart;
 using SFA.DAS.PAS.Api.Authentication;
 using SFA.DAS.PAS.Api.Extensions;
 using SFA.DAS.PAS.Api.Infrastructure;
+using SFA.DAS.PAS.Api.Middleware;
 using SFA.DAS.PAS.Api.Validators;
 using SFA.DAS.PAS.Application.Extensions;
 using SFA.DAS.PAS.Data.Extensions;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 builder.Host.UseServiceProviderFactory(new NServiceBusServiceProviderFactory());
 
 IConfiguration _configuration = builder.Configuration.LoadConfiguration();
@@ -79,10 +81,16 @@ builder.Services.AddApiVersioningRegistration();
 builder.Services.AddValidatorsFromAssemblyContaining<ProviderEmailModelValidator>();
 
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 
 // Configure the HTTP request pipeline.
+
+app.UseMiddleware<SecurityHeadersMiddleware>();
+if (!_isLocal)
+{
+    app.UseHsts();
+}
 
 app.MapOpenApi("/swagger/{documentName}/swagger.json");
 app.UseSwaggerUI(options =>
