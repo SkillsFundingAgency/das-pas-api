@@ -38,12 +38,12 @@ For testing the email sending functionality, you will need to create a folder `.
 ### Configuration
 
 - Create a `Configuration `table in your (Development) local storage account.
-- Obtain the [SFA.DAS.PAS.Api.json](https://github.com/SkillsFundingAgency/das-employer-config/blob/master/das-pas-api/SFA.DAS.PAS.Api.json) from the das-employer-config and adjust the SqlConnectionString property to match your local setup.
+- Obtain the [SFA.DAS.PAS.Api.json](https://github.com/SkillsFundingAgency/das-employer-config/blob/master/das-pas-api/SFA.DAS.PAS.Api.json) from das-employer-config and adjust the `DatabaseConnectionString` property to match your local setup.
 - Add a row to the Configuration table with fields: 
   - PartitionKey: LOCAL
   - RowKey: SFA.DAS.PAS.Api_1.0
   - Data: {The contents of the `SFA.DAS.PAS.Api.json` file}
-- In the `SFA.DAS.PAS.Api` project, add `appSettings.Development.json` file with following content:
+- In the `SFA.DAS.PAS.Api` project, add an `appsettings.Development.json` file with the following content:
 ```json
 {
     "Logging": {
