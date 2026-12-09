@@ -57,8 +57,8 @@ builder.Services
             };
             return Task.CompletedTask;
         });
+        options.AddDocumentTransformer<BearerSecurityTransformer>();
         options.AddOperationTransformer<VersionHeaderTransformer>();
-        options.AddOperationTransformer<AuthorizationHeaderTransformer>();
     })
     .AddOpenApi(ApiTags.Management, options =>
     {
@@ -72,8 +72,8 @@ builder.Services
             };
             return Task.CompletedTask;
         });
+        options.AddDocumentTransformer<BearerSecurityTransformer>();
         options.AddOperationTransformer<VersionHeaderTransformer>();
-        options.AddOperationTransformer<AuthorizationHeaderTransformer>();
     })
     .AddEndpointsApiExplorer();
 
