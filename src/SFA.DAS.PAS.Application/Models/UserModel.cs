@@ -9,6 +9,7 @@ public class UserModel
     public required string DisplayName { get; set; }
     public required bool ReceiveNotifications { get; set; }
     public required bool IsSuperUser { get; set; }
+    public required bool IsDeleted { get; set; }
 
     public static implicit operator UserModel(User user) => new()
     {
@@ -16,6 +17,7 @@ public class UserModel
         EmailAddress = user.Email,
         DisplayName = user.DisplayName,
         ReceiveNotifications = user.UserSettings?.ReceiveNotifications ?? true,
-        IsSuperUser = user.UserType == UserType.SuperUser
+        IsSuperUser = user.UserType == UserType.SuperUser,
+        IsDeleted = user.IsDeleted
     };
 }
