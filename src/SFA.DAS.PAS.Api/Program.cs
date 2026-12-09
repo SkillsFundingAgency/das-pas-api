@@ -8,11 +8,13 @@ using SFA.DAS.PAS.Api.AppStart;
 using SFA.DAS.PAS.Api.Authentication;
 using SFA.DAS.PAS.Api.Extensions;
 using SFA.DAS.PAS.Api.Infrastructure;
+using SFA.DAS.PAS.Api.Middleware;
 using SFA.DAS.PAS.Api.Validators;
 using SFA.DAS.PAS.Application.Extensions;
 using SFA.DAS.PAS.Data.Extensions;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 builder.Host.UseServiceProviderFactory(new NServiceBusServiceProviderFactory());
 
 IConfiguration _configuration = builder.Configuration.LoadConfiguration();
@@ -23,10 +25,15 @@ builder.Host.ConfigureContainer<UpdateableServiceProvider>(containerBuilder =>
 });
 
 bool _isLocal = _configuration.IsLocalEnvironment();
-string connectionString = _configuration["DatabaseConnectionString"]!;
-string applicationInsightsConnectionString = _configuration["ApplicationInsightsConnectionString"]!;
+string? connectionString = _configuration["DatabaseConnectionString"];
+if (string.IsNullOrEmpty(connectionString)) throw new InvalidOperationException("DatabaseConnectionString is not configured.");
+
+string? applicationInsightsConnectionString = _configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
+if (!_isLocal && string.IsNullOrEmpty(applicationInsightsConnectionString)) throw new InvalidOperationException("APPLICATIONINSIGHTS_CONNECTION_STRING is not configured.");
 
 // Add services to the container.
+
+if (!_isLocal) builder.Services.AddProblemDetails();
 
 builder.Services
     .AddAuthentication(_configuration, _isLocal)
@@ -50,8 +57,8 @@ builder.Services
             };
             return Task.CompletedTask;
         });
+        options.AddDocumentTransformer<BearerSecurityTransformer>();
         options.AddOperationTransformer<VersionHeaderTransformer>();
-        options.AddOperationTransformer<AuthorizationHeaderTransformer>();
     })
     .AddOpenApi(ApiTags.Management, options =>
     {
@@ -65,8 +72,8 @@ builder.Services
             };
             return Task.CompletedTask;
         });
+        options.AddDocumentTransformer<BearerSecurityTransformer>();
         options.AddOperationTransformer<VersionHeaderTransformer>();
-        options.AddOperationTransformer<AuthorizationHeaderTransformer>();
     })
     .AddEndpointsApiExplorer();
 
@@ -79,10 +86,20 @@ builder.Services.AddApiVersioningRegistration();
 builder.Services.AddValidatorsFromAssemblyContaining<ProviderEmailModelValidator>();
 
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 
 // Configure the HTTP request pipeline.
+
+app.UseMiddleware<SecurityHeadersMiddleware>();
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseHsts();
+}
 
 app.MapOpenApi("/swagger/{documentName}/swagger.json");
 app.UseSwaggerUI(options =>

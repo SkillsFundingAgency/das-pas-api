@@ -27,7 +27,8 @@ public class AccountControllerTests
             EmailAddress = $"user-{id}@example.com",
             DisplayName = $"User {id}",
             ReceiveNotifications = true,
-            IsSuperUser = false
+            IsSuperUser = false,
+            IsDeleted = false
         }).ToList();
         providerServiceMock.Setup(service => service.Exists(Ukprn, cancellation.Token)).ReturnsAsync(true);
         serviceMock.Setup(service => service.GetUsersByUkprn(Ukprn, cancellation.Token)).ReturnsAsync(users);

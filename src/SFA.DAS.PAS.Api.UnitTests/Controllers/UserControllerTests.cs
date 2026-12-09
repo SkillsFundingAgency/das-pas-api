@@ -26,7 +26,8 @@ public class UserControllerTests
             EmailAddress = "user@example.com",
             DisplayName = "Test User",
             ReceiveNotifications = receiveNotifications,
-            IsSuperUser = false
+            IsSuperUser = false,
+            IsDeleted = false
         };
         serviceMock.Setup(service => service.GetUserSettings(userRef, cancellation.Token)).ReturnsAsync(settings);
 

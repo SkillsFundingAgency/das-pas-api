@@ -247,6 +247,7 @@ public class EmailServiceTests
         EmailAddress = emailAddress,
         DisplayName = emailAddress,
         IsSuperUser = isSuperUser,
+        IsDeleted = false,
         ReceiveNotifications = receiveNotifications
     };
 }
