@@ -40,7 +40,7 @@ public class UserControllerTests
     }
 
     [Test, MoqAutoData]
-    public async Task WhenUserDoesNotExistOrIsDeleted_ThenReturnsNotFound(
+    public async Task WhenUserDoesNotExist_ThenReturnsNotFound(
         string userRef,
         [Frozen] Mock<IUserSettingsService> serviceMock,
         [Greedy] UserController sut)
