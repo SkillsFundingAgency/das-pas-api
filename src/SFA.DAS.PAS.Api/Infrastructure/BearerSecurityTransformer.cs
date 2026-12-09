@@ -1,8 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
 namespace SFA.DAS.PAS.Api.Infrastructure;
 
+[ExcludeFromCodeCoverage]
 public class BearerSecurityTransformer : IOpenApiDocumentTransformer
 {
     private const string SchemeName = "Bearer";
