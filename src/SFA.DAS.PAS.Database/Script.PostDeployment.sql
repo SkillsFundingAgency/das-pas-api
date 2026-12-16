@@ -17,3 +17,20 @@ GO
 
 IF OBJECT_ID(N'dbo.OutboxData', N'U') IS NOT NULL  
    DROP TABLE [dbo].[OutboxData];
+
+GO
+
+IF OBJECT_ID(N'dbo.__RefactorLog', N'U') IS NOT NULL  
+   DROP TABLE [dbo].[__RefactorLog];
+
+GO
+
+IF OBJECT_ID(N'dbo.ContractFeedEventBackup', N'U') IS NOT NULL  
+   DROP TABLE [dbo].[ContractFeedEventBackup];
+
+GO
+
+IF OBJECT_ID(N'dbo.[ContractFeedEventRunBackup]', N'U') IS NOT NULL  
+   DROP TABLE [dbo].[ContractFeedEventRunBackup];
+
+GO
