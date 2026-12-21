@@ -2,11 +2,11 @@
 # Get all users for an account
 GET {{baseUrl}}/api/account/{{ukprn}}/users
 Accept: application/json
-#Authorization:  Bearer {{token}}
+#Authorization:  {{token}}
 
 ### Get user settings
 GET {{baseUrl}}/api/user/{{userRef}}
-#Authorization:  Bearer {{token}}
+#Authorization:  {{token}}
 
 ### Send email to all provider users who have notifications turned on
 POST {{baseUrl}}/api/email/{{ukprn}}/send
@@ -22,6 +22,7 @@ Content-Type: application/json
 ## additionally send to explicit email addresses 
 POST {{baseUrl}}/api/email/{{ukprn}}/send
 Content-Type: application/json
+#Authorization: {{token}}
 
 {
   "templateId": "ebb28424-b1ce-4374-b24b-a240f0cecdc1",
